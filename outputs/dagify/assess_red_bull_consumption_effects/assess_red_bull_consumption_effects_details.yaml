@@ -1,0 +1,81 @@
+dag_type: plain_text
+description: Evaluate the potential health and productivity effects of consuming 3
+  liters of Red Bull energy drink per day.
+name: assess_red_bull_consumption_effects
+nodes:
+  analyze_caffeine_side_effects:
+    agent: false
+    description: Evaluate potential side effects associated with excessive caffeine
+      intake.
+    name: analyze_caffeine_side_effects
+    nodes_depended_on:
+    - calculate_total_caffeine_intake
+    nodes_dependent_on:
+    - calculate_calorie_intake
+    prompt: Discuss the risks of excessive caffeine consumption, such as sleep disturbance,
+      rapid heartbeat, and increased urination, given the calculated total caffeine
+      intake.
+  assess_productivity_impact:
+    agent: false
+    description: Analyze the potential effects of excessive Red Bull consumption on
+      productivity.
+    name: assess_productivity_impact
+    nodes_depended_on:
+    - analyze_caffeine_side_effects
+    - evaluate_sleep_disruption
+    nodes_dependent_on: []
+    prompt: Consider the combined effects of excessive caffeine intake and potential
+      sleep disruption on an individual's daily productivity, mental performance,
+      and work quality.
+  calculate_calorie_intake:
+    agent: false
+    description: Determine the total calorie intake from consuming 3 liters of Red
+      Bull per day.
+    name: calculate_calorie_intake
+    nodes_depended_on:
+    - define_relevant_health_facts
+    nodes_dependent_on:
+    - calculate_total_caffeine_intake
+    prompt: Given the Red Bull formula with 27mg of caffeine per 8.4 oz, estimate
+      the total daily calorie and caffeine intake from 3 liters.
+  calculate_total_caffeine_intake:
+    agent: false
+    description: Compute the total caffeine intake from 3 liters of Red Bull per day.
+    name: calculate_total_caffeine_intake
+    nodes_depended_on:
+    - define_relevant_health_facts
+    nodes_dependent_on:
+    - analyze_caffeine_side_effects
+    prompt: Use the average energy drink formula and can size to calculate the caffeine
+      intake from 3 liters of Red Bull per day.
+  define_relevant_health_facts:
+    agent: false
+    description: Gather key health facts about Red Bull energy drink.
+    name: define_relevant_health_facts
+    nodes_depended_on: []
+    nodes_dependent_on: []
+    prompt: List the primary ingredients in a can of Red Bull energy drink, specifying
+      their usual quantities.
+  evaluate_sleep_disruption:
+    agent: false
+    description: Assess the potential sleep disruption from daily Red Bull consumption.
+    name: evaluate_sleep_disruption
+    nodes_depended_on:
+    - analyze_caffeine_side_effects
+    nodes_dependent_on:
+    - calculate_calorie_intake
+    prompt: Examine the potential sleep disruption caused by the caffeine content
+      in Red Bull, considering the usual caffeine clearance time and daily sleep schedule.
+  summarize_health_implications:
+    agent: false
+    description: Compile the findings regarding the health and productivity effects
+      of drinking 3 liters of Red Bull per day.
+    name: summarize_health_implications
+    nodes_depended_on:
+    - assess_productivity_impact
+    - evaluate_sleep_disruption
+    - analyze_caffeine_side_effects
+    nodes_dependent_on: []
+    prompt: Synthesize the information gathered, evaluating the combined health implications
+      of consuming 3 liters of Red Bull per day, including calorie intake, caffeine
+      side effects, sleep disruption, and productivity impact.
